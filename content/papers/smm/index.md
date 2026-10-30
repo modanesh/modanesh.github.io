@@ -196,7 +196,7 @@ hideMeta: true
   <span class="chip"><img src="project_assets/logos/nvidia.svg" alt="NVIDIA"></span>
 </div>
 <div class="smm-actions">
-  <a href="SMM.pdf" target="_blank" rel="noopener">Download PDF</a><span class="sep">&middot;</span><a href="#bibtex">BibTeX</a>
+  <a href="https://arxiv.org/abs/2610.32855" target="_blank" rel="noopener">arXiv</a><span class="sep">&middot;</span><a href="#bibtex">BibTeX</a>
 </div>
 <hr class="smm-hr">
 
@@ -349,17 +349,16 @@ hideMeta: true
 </div>
 
 ```bibtex
-@misc{vucetic2026regularised,
-  title  = {Regularised RL Improves Sim-to-Real Transfer},
-  author = {Vucetic, Danilo and Danesh, Mohamad H. and Clerc, Florence and
-            Lin, Hsiu-Chin and Tremblay, Jonathan},
-  year   = {2026},
-  note   = {Preprint, under review}
+@article{vucetic2026regularised,
+  title={Regularised RL improves sim-to-real transfer},
+  author={Vucetic, Danilo and Danesh, Mohamad H and Clerc, Florence and Lin, Hsiu-Chin and Tremblay, Jonathan},
+  journal={arXiv preprint arXiv:2610.32855},
+  year={2026}
 }
 ```
 
 <div class="smm-foot">
-  <a href="SMM.pdf">PDF</a>
+  <a href="https://arxiv.org/abs/2610.32855" target="_blank" rel="noopener">arXiv</a>
 </div>
 
 </div>
