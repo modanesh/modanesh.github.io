@@ -292,7 +292,7 @@ hideMeta: true
   </tbody>
 </table>
 </div>
-<p class="smm-note">Hardware return without perturbation, mean &plusmn; one standard deviation across seeds. Highlighted column is SMM-AC's best configuration per task.</p>
+<p class="smm-note" style="text-align: justify; text-justify: inter-word;">Hardware return without perturbation, mean &plusmn; one standard deviation across seeds. Highlighted column is SMM-AC's best configuration per task.</p>
 
 <h3 class="smm-h3">Robustness to deployment-time perturbations</h3>
 <p>With each policy fixed, we perturb task parameters: observation noise on Franka, a 2&times; mass or 15mm center-of-mass offset on the cube, and on ANYmal lower friction, pushes, a 7kg payload, and proprioceptive noise. A configuration is only deployed under a perturbation if it fails fewer than 80% of simulated episodes under it &mdash; a safety rule applied identically to every method, which excludes PPO and FastTD3 from all ANYmal perturbation tests.</p>
