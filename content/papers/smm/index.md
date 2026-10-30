@@ -280,7 +280,10 @@ hideMeta: true
 <p>SMM-AC transfers best on Lift and on both locomotion tasks. In locomotion, every regularised configuration outperforms PPO and FastTD3 on both terrains, with the largest gap on rough terrain. On Lift, the two best configurations are both SMM-AC, and its best (&omega; = 800) is also far more consistent across seeds than PPO or SAC, whose large standard deviations show their transfer varying considerably from seed to seed.</p>
 
 <div class="smm-tw">
-<table class="smm-t">
+<table class="smm-t" style="table-layout: fixed;">
+  <colgroup>
+    <col style="width: 140px"><col style="width: 105px"><col style="width: 105px"><col style="width: 154px"><col style="width: 196px">
+  </colgroup>
   <thead>
     <tr><th>Task</th><th>PPO</th><th>FastTD3</th><th>SAC (best &omega;)</th><th>SMM-AC (best &omega;)</th></tr>
   </thead>
