@@ -1,0 +1,53 @@
+- id: panda
+  name: Franka Panda
+  work:
+    - &smm
+      name: SMM-AC
+      detail: Regularised RL Improves Sim-to-Real Transfer
+      url: papers/smm/
+    - name: CDP
+      detail: Contractive Diffusion Policies
+      url: https://proceedings.iclr.cc/paper_files/paper/2026/file/1dec73169509c223220744b2c9b2df37-Paper-Conference.pdf
+- id: gen3
+  name: Kinova Gen3
+  work:
+    - name: COMP 514 · Applied Robotics
+      detail: Teaching assistant at McGill
+      url: https://coursecatalogue.mcgill.ca/courses/comp-514/
+- id: flexiv
+  name: Flexiv Rizon 4
+  work:
+    - name: Sycodal Electrotechnique
+      detail: Research internship in robot manipulation
+- id: anymal
+  name: ANYmal-D
+  work:
+    - &qwm
+      name: QWM
+      detail: World model for cross-embodiment quadrupedal locomotion
+      url: papers/qwm/
+    - name: CopyQuad
+      detail: Quadrupedal skill transfer from a single video
+      url: papers/copyquad/
+    - name: SG-SR
+      detail: Safe domain randomization via uncertainty-aware policy adaptation
+      url: https://arxiv.org/abs/2507.06111
+    - *smm
+    - name: VOCALoco
+      detail: Viability-Optimized Cost-Aware Adaptive Locomotion
+      url: https://ieeexplore.ieee.org/abstract/document/11248861
+- id: go1
+  name: Unitree Go1
+  work:
+    - *qwm
+    - name: Montreal Robotics Summer School
+      detail: Mila organising team and Go1 competition design
+      url: https://sites.google.com/mila.quebec/mrss/past-years/2025
+- id: h2
+  name: Unitree H2
+  work:
+    - name: Ongoing research
+- id: umi
+  name: UMI Gripper
+  work:
+    - name: Ongoing research

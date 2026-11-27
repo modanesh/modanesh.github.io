@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $assets := "robot-showcase/" | relURL }}
+{{ $profile := site.Params.profileMode }}
+<div class="robot-world">
+    <section class="robot-landscape" aria-labelledby="robot-home-title"
+        style="--world-still: url('{{ $assets }}landscape.webp'); --world-still-portrait: url('{{ $assets }}landscape-portrait.webp')">
+        <div class="robot-viewport" data-robot-viewport></div>
+        <div class="scene-overlay">
+            {{ partialCached "header.html" . .Page }}
+            <section class="home-profile" aria-label="About {{ site.Title }}">
+                <img src="{{ $profile.imageUrl | relURL }}" width="54" height="54" alt="">
+                <div class="home-profile-intro">
+                    <h1>{{ $profile.title }}</h1>
+                    <p>{{ $profile.summary }}</p>
+                    {{ partial "social_icons.html" (dict) }}
+                </div>
+            </section>
+            <p class="robot-world-status" data-world-status role="status" hidden></p>
+        </div>
+        <h2 class="visually-hidden" id="robot-home-title">Robots I’ve worked with</h2>
+        <div class="robot-world-label" data-world-label hidden aria-hidden="true"></div>
+        <div class="robot-world-footer">
+            <div class="robot-world-tools">
+                <p data-world-help hidden>Drag a robot to move it · Drag the floor to orbit · Scroll to zoom</p>
+                <button type="button" data-world-reset hidden>Reset scene</button>
+            </div>
+            <div class="robot-world-robots" role="group" aria-label="Robots in the scene">
+                {{ range site.Data.robots }}
+                <button type="button" data-robot="{{ .id }}" aria-pressed="false" disabled>{{ .name }}</button>
+                {{ end }}
+            </div>
+        </div>
+        <aside class="robot-work" data-world-work aria-label="Related work" hidden>
+            <div class="robot-work-header">
+                <div>
+                    <p>Related work</p>
+                    <h2 data-world-work-name></h2>
+                </div>
+                <button type="button" data-world-work-close aria-label="Close related work">×</button>
+            </div>
+            {{ range site.Data.robots }}
+            <ul class="robot-work-list" data-world-work-for="{{ .id }}" hidden>
+                {{ range .work }}
+                <li>
+                    {{ if .url }}
+                        {{ $url := urls.Parse .url }}
+                        <a href="{{ if $url.IsAbs }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"
+                            {{ if $url.IsAbs }}target="_blank" rel="noopener"{{ end }}>
+                            {{ .name }}
+                        </a>
+                    {{ else }}
+                        <strong>{{ .name }}</strong>
+                    {{ end }}
+                    {{ with .detail }}<p>{{ . }}</p>{{ end }}
+                </li>
+                {{ end }}
+            </ul>
+            {{ end }}
+        </aside>
+    </section>
+</div>
+<script type="module" src="{{ $assets }}showcase.js"></script>
+{{ end }}
