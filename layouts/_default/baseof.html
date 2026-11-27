@@ -7,6 +7,7 @@
 
 <head>
     {{- partial "head.html" . }}
+    <link rel="stylesheet" href="{{ "site.css" | relURL }}">
 </head>
 
 <body class="
@@ -16,8 +17,9 @@
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}
+{{- if .IsHome }}{{- print " robot-home" }}{{- end -}}
 " id="top">
-    {{- if not .IsHome  }}
+    {{- if not .IsHome }}
     {{- partialCached "header.html" . .Page -}}
     {{- end }}
     <main class="main">
