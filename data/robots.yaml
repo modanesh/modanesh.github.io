@@ -3,9 +3,11 @@
   work:
     - &smm
       name: SMM-AC
+      venue: ICLR 2027
       detail: Regularised RL Improves Sim-to-Real Transfer
       url: papers/smm/
     - name: CDP
+      venue: ICLR 2026
       detail: Contractive Diffusion Policies
       url: https://proceedings.iclr.cc/paper_files/paper/2026/file/1dec73169509c223220744b2c9b2df37-Paper-Conference.pdf
 - id: gen3
@@ -24,16 +26,19 @@
   work:
     - &qwm
       name: QWM
+      venue: CoRL 2026
       detail: World model for cross-embodiment quadrupedal locomotion
       url: papers/qwm/
     - name: CopyQuad
       detail: Quadrupedal skill transfer from a single video
       url: papers/copyquad/
     - name: SG-SR
+      venue: IEEE Humanoids 2026
       detail: Safe domain randomization via uncertainty-aware policy adaptation
       url: https://arxiv.org/abs/2507.06111
     - *smm
     - name: VOCALoco
+      venue: RA-L 2025
       detail: Viability-Optimized Cost-Aware Adaptive Locomotion
       url: https://ieeexplore.ieee.org/abstract/document/11248861
 - id: go1

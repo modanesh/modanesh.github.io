@@ -51,6 +51,7 @@
                     {{ else }}
                         <strong>{{ .name }}</strong>
                     {{ end }}
+                    {{ with .venue }}<span class="robot-work-venue">{{ . }}</span>{{ end }}
                     {{ with .detail }}<p>{{ . }}</p>{{ end }}
                 </li>
                 {{ end }}

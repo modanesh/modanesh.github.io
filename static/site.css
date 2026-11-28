@@ -524,6 +524,13 @@ body :focus-visible {
     color: #ffdfb0;
 }
 
+.robot-work-venue {
+    display: inline-block;
+    margin-inline-start: .5em;
+    color: #bcc9cf;
+    font-size: .78rem;
+}
+
 .robot-work-list p {
     margin: 3px 0 0;
     color: #cfdbde;
