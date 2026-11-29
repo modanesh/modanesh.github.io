@@ -18,6 +18,10 @@
     --site-accent: #6c5738;
     --site-header: #ecf0ed;
     --site-gutter: clamp(18px, 3.8vw, 60px);
+    --site-font: "Space Grotesk", system-ui, sans-serif;
+    --site-title-size: clamp(1.5rem, 2.8vw, 2rem);
+    --site-heading-tracking: -.025em;
+    --site-summary-size: .95rem;
 }
 
 body.dark {
@@ -38,7 +42,7 @@ body,
 body.list,
 body.dark.list {
     background: var(--theme);
-    font-family: "Space Grotesk", system-ui, sans-serif;
+    font-family: var(--site-font);
 }
 
 .header {
@@ -94,6 +98,27 @@ body :focus-visible {
     letter-spacing: -.035em;
 }
 
+.site-typography {
+    --entrysize: var(--site-summary-size);
+    --textsize: 1.125rem;
+    --lineheight: 1.55;
+}
+
+.site-typography :where(.page-header, .post-header, .post-content) h1 {
+    font-size: var(--site-title-size);
+    letter-spacing: var(--site-heading-tracking);
+}
+
+.site-typography :where(.post-content, .entry-header) h2,
+.site-typography .post-content h3 {
+    letter-spacing: var(--site-heading-tracking);
+}
+
+.site-typography .entry-header h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
 .robot-home .main {
     max-width: none;
     padding: 0;
@@ -123,15 +148,15 @@ body :focus-visible {
 }
 
 .home-profile h1 {
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-size: var(--site-title-size);
     line-height: 1.2;
-    letter-spacing: -.025em;
+    letter-spacing: var(--site-heading-tracking);
 }
 
 .home-profile-intro > p {
     margin: 3px 0 0;
     color: var(--secondary);
-    font-size: .95rem;
+    font-size: var(--site-summary-size);
     line-height: 1.35;
 }
 

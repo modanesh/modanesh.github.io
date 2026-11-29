@@ -17,6 +17,7 @@
 {{- if eq site.Params.defaultTheme `dark` -}}
 {{- print " dark" }}
 {{- end -}}
+{{- if not (and .IsPage (eq .Section "papers")) }}{{- print " site-typography" }}{{- end -}}
 {{- if .IsHome }}{{- print " robot-home" }}{{- end -}}
 " id="top">
     {{- if not .IsHome }}
