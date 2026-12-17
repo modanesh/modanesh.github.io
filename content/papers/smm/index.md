@@ -37,22 +37,29 @@ hideMeta: true
 .smm-root {
   --c-accent: #0b6d63;
   --c-accent-bd: rgba(18, 137, 122, 0.4);
+  --c-accent-soft: rgba(18, 137, 122, 0.1);
   --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
   font-family: var(--serif);
   font-size: 16.5px;
   line-height: 1.72;
   color: var(--content);
 }
-.dark .smm-root { --c-accent: #52d9c4; --c-accent-bd: rgba(82, 217, 196, 0.4); }
+.dark .smm-root { --c-accent: #52d9c4; --c-accent-bd: rgba(82, 217, 196, 0.4); --c-accent-soft: rgba(82, 217, 196, 0.14); }
 .smm-root b, .smm-root strong { color: var(--primary); font-weight: 700; }
 .smm-root .smm-measure { max-width: 700px; margin: 0 auto; }
 
 /* masthead */
 .smm-kicker {
   text-align: center; margin: 0.3rem 0 1.1rem;
+}
+.smm-kicker span {
+  display: inline-block;
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
   color: var(--c-accent);
+  padding: 0.38rem 1.1rem; border-radius: 999px;
+  background: var(--c-accent-soft);
+  border: 1px solid var(--c-accent-bd);
 }
 .smm-byline { text-align: center; font-size: 1.01rem; margin: 0 0 0.3rem; }
 .smm-byline sup { font-family: ui-sans-serif, system-ui, sans-serif; color: var(--c-accent); font-weight: 700; font-size: 0.6em; }
@@ -185,7 +192,7 @@ hideMeta: true
 
 <div class="smm-root">
 
-<div class="smm-kicker">Accepted to ICLR 2027</div>
+<div class="smm-kicker"><span>Accepted to ICLR 2027</span></div>
 <div class="smm-byline">Danilo&nbsp;Vucetic<sup>1,2,*</sup>, Mohamad&nbsp;H.&nbsp;Danesh<sup>2,3,*</sup>, Florence&nbsp;Clerc<sup>4</sup>, Hsiu-Chin&nbsp;Lin<sup>2,3</sup>, Jonathan&nbsp;Tremblay<sup>5</sup></div>
 <div class="smm-affilkey">*Equal contribution</div>
 <div class="smm-logos">
