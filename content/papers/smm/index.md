@@ -3,7 +3,7 @@ title: "Regularised RL Improves Sim-to-Real Transfer"
 date: 2026-10-07
 author: ["Danilo Vucetic", "Mohamad H. Danesh", "Florence Clerc", "Hsiu-Chin Lin", "Jonathan Tremblay"]
 description: "SMM-AC extends the soft mellowmax value function to continuous control. On real Franka and ANYmal-D robots it transfers better from simulation and keeps more of its return under deployment-time perturbations than PPO, FastTD3, and SAC."
-venue: "Preprint"
+venue: "ICLR 2027"
 summary: "Regularised RL has long promised robustness guarantees, but weakly regularised algorithms like PPO still dominate sim-to-real pipelines. We derive SMM-AC, a continuous-control actor-critic built on the soft mellowmax value function, and show on a Franka arm and an ANYmal-D quadruped that regularisation translates into real sim-to-real gains."
 tags: ["reinforcement learning", "sim-to-real", "robustness", "regularisation", "robotics", "manipulation", "legged locomotion"]
 cover:
@@ -185,7 +185,7 @@ hideMeta: true
 
 <div class="smm-root">
 
-<div class="smm-kicker">Preprint &middot; under review</div>
+<div class="smm-kicker">Accepted to ICLR 2027</div>
 <div class="smm-byline">Danilo&nbsp;Vucetic<sup>1,2,*</sup>, Mohamad&nbsp;H.&nbsp;Danesh<sup>2,3,*</sup>, Florence&nbsp;Clerc<sup>4</sup>, Hsiu-Chin&nbsp;Lin<sup>2,3</sup>, Jonathan&nbsp;Tremblay<sup>5</sup></div>
 <div class="smm-affilkey">*Equal contribution</div>
 <div class="smm-logos">
