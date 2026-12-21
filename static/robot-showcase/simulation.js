@@ -104,6 +104,7 @@ function floorLettering(text, fontWeight, {
     planeWidth = 2.85,
     opacity = .83,
     position = [.46, .001, 2.61],
+    color = '#d9d8ce',
 } = {}) {
     const canvas = document.createElement('canvas');
     canvas.width = 1536;
@@ -114,7 +115,7 @@ function floorLettering(text, fontWeight, {
     context.font = `${fontWeight} ${fontSize * scale}px ${FLOOR_FONT}`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillStyle = '#d9d8ce';
+    context.fillStyle = color;
     context.fillText(text, canvas.width / 2, canvas.height / 2);
 
     const texture = new THREE.CanvasTexture(canvas);
@@ -150,7 +151,10 @@ export function makeSimulation(renderer, title, fontWeight) {
     scene.background = backdrop;
     scene.fog = new THREE.FogExp2(backdrop, .046);
     scene.environment = makeReflections(renderer);
-    scene.add(makeFloor(), floorLettering(title, fontWeight));
+    scene.add(makeFloor(), floorLettering(title, fontWeight, {
+        position: [.46, .001, 2.9],
+        color: '#111111',
+    }));
 
     scene.add(new THREE.HemisphereLight('#e9effa', '#83919a', 1.1));
     const key = new THREE.DirectionalLight('#fff4e3', 1.95);

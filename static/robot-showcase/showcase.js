@@ -75,10 +75,11 @@ async function startWorld() {
     viewport.append(canvas);
 
     const scene = makeSimulation(renderer, sceneTitle.textContent, fontWeight);
+    const nameTagOffset = { anymal: .95 };
     for (const [id, { x, z }] of Object.entries(placements)) {
         const name = buttons.get(id)?.textContent?.trim();
         if (!name) continue;
-        scene.add(floorNameTag(name, x, z + .55, fontWeight));
+        scene.add(floorNameTag(name, x, z + (nameTagOffset[id] ?? .55), fontWeight));
     }
     const defaultHelp = touch.matches ? 'Drag a robot to move it. Pinch to zoom.' : help.textContent;
     const camera = new THREE.PerspectiveCamera(41, 1, .06, 270);
