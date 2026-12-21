@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.min.js';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { MeshoptDecoder } from './vendor/meshopt_decoder.module.js';
-import { addMount, addWorkbench, makeSimulation } from './simulation.js';
+import { addMount, addWorkbench, makeSimulation, floorNameTag, FLOOR_FONT } from './simulation.js';
 import { createPose } from './pose.js';
 
 const viewport = document.querySelector('[data-robot-viewport]');
@@ -58,8 +58,8 @@ function report(message) {
 }
 
 async function startWorld() {
-    const { fontFamily, fontWeight } = getComputedStyle(document.body);
-    await document.fonts.load(`${fontWeight} 140px ${fontFamily}`, sceneTitle.textContent).catch(() => []);
+    const { fontWeight } = getComputedStyle(document.body);
+    await document.fonts.load(`${fontWeight} 140px ${FLOOR_FONT}`, sceneTitle.textContent).catch(() => []);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -74,7 +74,12 @@ async function startWorld() {
         'Robot simulation view. Drag a robot to pose it, or use the bracket keys on a selected robot. Use arrow keys to orbit, plus and minus to zoom, and WASD to move.');
     viewport.append(canvas);
 
-    const scene = makeSimulation(renderer, sceneTitle.textContent, fontFamily, fontWeight);
+    const scene = makeSimulation(renderer, sceneTitle.textContent, fontWeight);
+    for (const [id, { x, z }] of Object.entries(placements)) {
+        const name = buttons.get(id)?.textContent?.trim();
+        if (!name) continue;
+        scene.add(floorNameTag(name, x, z + .55, fontWeight));
+    }
     const defaultHelp = touch.matches ? 'Drag a robot to move it. Pinch to zoom.' : help.textContent;
     const camera = new THREE.PerspectiveCamera(41, 1, .06, 270);
     const models = new Map();

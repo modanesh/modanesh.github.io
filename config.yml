@@ -21,9 +21,6 @@ menu:
         - name: Get in touch
           url: get_in_touch/
           weight: 3
-        - name: List 100
-          url: 100/
-          weight: 4
 
 params:
     description: "This website hosts Mohamad H. Danesh's stuff."
@@ -41,7 +38,7 @@ params:
     ShowBreadCrumbs: false
     ShowCodeCopyButtons: true
     ShowAllPagesInArchive: false
-    MainSections: ["blog","get_in_touch","100"]
+    MainSections: ["blog","get_in_touch"]
     ShowToc: false
     disableScrollToTop: true
     TocOpen: true
@@ -69,8 +66,6 @@ params:
               url: blog/
             - name: Get in touch
               url: get_in_touch/
-            - name: List 100
-              url: 100/
 
     socialIcons:
         - name: Email

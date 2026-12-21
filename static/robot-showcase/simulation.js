@@ -97,15 +97,21 @@ function makeReflections(renderer) {
     return reflection.texture;
 }
 
-function floorLettering(text, fontFamily, fontWeight) {
+export const FLOOR_FONT = '"Garamond", "Apple Garamond", "Book Antiqua", "Palatino Linotype", Georgia, serif';
+
+function floorLettering(text, fontWeight, {
+    fontSize = 140,
+    planeWidth = 2.85,
+    opacity = .83,
+    position = [.46, .001, 2.61],
+} = {}) {
     const canvas = document.createElement('canvas');
     canvas.width = 1536;
     canvas.height = 256;
     const context = canvas.getContext('2d');
-    const fontSize = 140;
-    context.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+    context.font = `${fontWeight} ${fontSize}px ${FLOOR_FONT}`;
     const scale = Math.min(1, (canvas.width - 42) / context.measureText(text).width);
-    context.font = `${fontWeight} ${fontSize * scale}px ${fontFamily}`;
+    context.font = `${fontWeight} ${fontSize * scale}px ${FLOOR_FONT}`;
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = '#d9d8ce';
@@ -114,25 +120,37 @@ function floorLettering(text, fontFamily, fontWeight) {
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
     const paint = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.85, 2.85 * canvas.height / canvas.width).rotateX(-Math.PI / 2),
+        new THREE.PlaneGeometry(planeWidth, planeWidth * canvas.height / canvas.width).rotateX(-Math.PI / 2),
         new THREE.MeshStandardMaterial({
-            map: texture, transparent: true, opacity: .83, roughness: .94, depthWrite: false,
+            map: texture, transparent: true, opacity, roughness: .94, depthWrite: false,
             polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
         }),
     );
-    paint.position.set(.46, .001, 2.61);
+    paint.position.set(...position);
     paint.receiveShadow = true;
     return paint;
 }
 
-export function makeSimulation(renderer, title, fontFamily, fontWeight) {
+// A small nameplate painted on the floor near a robot's feet.
+export function floorNameTag(text, x, z, fontWeight) {
+    return floorLettering(text, fontWeight, {
+        fontSize: 130,
+        planeWidth: 1.9,
+        opacity: 1,
+        position: [x, .015, z],
+    });
+}
+
+export function makeSimulation(renderer, title, fontWeight) {
     const scene = new THREE.Scene();
     const backdrop = new THREE.Color('#4e5b66');
     scene.background = backdrop;
     scene.fog = new THREE.FogExp2(backdrop, .046);
     scene.environment = makeReflections(renderer);
-    scene.add(makeFloor(), floorLettering(title, fontFamily, fontWeight));
+    scene.add(makeFloor(), floorLettering(title, fontWeight));
 
     scene.add(new THREE.HemisphereLight('#e9effa', '#83919a', 1.1));
     const key = new THREE.DirectionalLight('#fff4e3', 1.95);
